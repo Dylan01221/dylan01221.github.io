@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yuan Dong (董远) · Machine Learning Research</title>
+  <meta name="description" content="Yuan Dong is a PhD student at USTC studying long-tailed recognition, low-shot learning, transfer learning, and continual learning. Research, publications, and contact information.">
+  <meta name="theme-color" content="#f9f8f4">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f9f8f4; --ink: #262222; --muted: #5c5759; --line: #d8d2cb;
+      --plum: #513548; --wine: #7d394f; --panel: #382637; --light: #f1e5dc;
+      --serif: "STIX Two Text", Georgia, "Times New Roman", serif;
+      --sans: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 var(--sans); }
+    a { color: inherit; text-underline-offset: 4px; }
+    a:hover { color: var(--wine); }
+    a:focus-visible { outline: 2px solid var(--wine); outline-offset: 5px; border-radius: 2px; }
+    .wrap { width: min(1080px, 90%); margin-inline: auto; }
+    .skip { position: fixed; left: 1rem; top: -5rem; z-index: 5; background: white; padding: 10px 14px; }
+    .skip:focus { top: 1rem; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 74px; border-bottom: 1px solid var(--line); }
+    .mark { display: grid; place-items: center; width: 39px; height: 39px; border-radius: 50%; background: var(--plum); color: white;
+      font: italic 20px/1 var(--serif); letter-spacing: -.11em; padding-right: 3px; text-decoration: none; }
+    .mark:hover { background: var(--wine); color: white; }
+    nav { display: flex; align-items: center; gap: clamp(16px, 3vw, 32px); font-size: 14px; }
+    nav a { padding-block: 9px; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    .hero { display: grid; grid-template-columns: minmax(0,1.55fr) minmax(275px,.94fr); gap: clamp(34px,6vw,86px);
+      align-items: center; padding-block: clamp(44px,6vw,86px); }
+    h1, h2, h3, p, figure { margin: 0; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 500; }
+    h1 { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 20px;
+      font-size: clamp(58px,6.5vw,92px); letter-spacing: -.06em; line-height: 1; }
+    h1 span { font: 400 clamp(19px,2.15vw,28px)/1.4 "Songti SC","Noto Serif CJK SC","SimSun",serif; color: var(--wine); letter-spacing: .04em; }
+    .affiliation { margin-top: 15px; font-size: 15px; font-weight: 550; }
+    .intro { margin-top: 22px; color: #343031; font-size: clamp(18px,1.65vw,21px); line-height: 1.55; }
+    .interests { color: var(--muted); margin-top: 11px; max-width: 58ch; }
+    .profiles { display:flex; flex-wrap:wrap; gap: 5px 23px; align-items:center; margin-top: 20px; }
+    .profiles a, .resources a { color: var(--wine); font-weight: 600; font-size: 14px; }
+    .profiles a { padding-block: 5px; }
+    figure { padding: clamp(20px,2.6vw,33px); color: var(--light); background: var(--panel); border-radius: 3px; }
+    figcaption { font: 400 clamp(21px,2.05vw,28px)/1.25 var(--serif); letter-spacing: -.02em; }
+    .axis-title, .axis { font-size: 12px; color: #e0cdda; }
+    .axis-title { display: block; margin-top: 12px; }
+    .plot { display: flex; align-items: flex-end; justify-content: space-between; gap: 3px; height: 111px; padding-top: 6px;
+      border-bottom: 1px solid #c3aebd; background: repeating-linear-gradient(to top,transparent 0 26px,rgba(255,255,255,.11) 26px 27px); }
+    .plot i { flex: 1; background: #e8ad8c; height: var(--height); }
+    .plot i:nth-child(n+5) { background: #d8abb8; }
+    .plot i:nth-child(n+11) { background: #c2afd1; }
+    .axis { display:flex; justify-content: space-between; margin-top: 5px; }
+    .publications { border-top: 2px solid var(--plum); padding-top: 29px; }
+    .section-heading { margin-bottom: 26px; }
+    h2 { font-size: clamp(33px,4vw,52px); letter-spacing: -.045em; line-height: 1.12; }
+    .section-heading p { margin-top: 7px; color: var(--muted); font-size: 15px; }
+    article { display:grid; grid-template-columns: 145px minmax(0,1fr); gap: 28px; border-top: 1px solid var(--line); padding: 24px 0 26px; }
+    .venue { margin-top: 3px; font-size: 14px; font-weight: 650; }
+    .format { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .spotlight { color: var(--wine); font-weight: 650; }
+    .spotlight::before { content: '✦'; font-family: Georgia, serif; margin-right: 5px; }
+    h3 { max-width: 45ch; font-size: clamp(23px,2.1vw,29px); letter-spacing: -.027em; line-height: 1.18; }
+    h3 a { text-decoration: none; }
+    h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+    article p { margin-top: 8px; max-width: 78ch; color: var(--muted); line-height: 1.55; }
+    .resources { display:flex; flex-wrap:wrap; gap: 16px; margin-top: 8px; }
+    footer { display:grid; grid-template-columns: minmax(0,1.45fr) minmax(225px,1fr); align-items:center; gap: 28px;
+      border-top: 2px solid var(--plum); padding-block: 38px 52px; margin-top: 19px; }
+    footer p { margin-top: 10px; color: var(--muted); max-width: 56ch; }
+    .contact-link { justify-self: end; color: var(--wine); overflow-wrap: anywhere; font-weight: 600; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; gap: 28px; }
+      figure { display:grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); align-items: center; column-gap: 24px; }
+      .axis-title { margin-top: 5px; }
+      .plot { height: 77px; }
+      article { grid-template-columns: 112px minmax(0,1fr); gap: 20px; }
+    }
+    @media (max-width: 550px) {
+      .wrap { width: calc(100% - 36px); }
+      header { min-height: 61px; }
+      .hero { padding: 36px 0; gap: 23px; }
+      .affiliation { font-size: 14px; }
+      .intro { margin-top: 17px; }
+      .profiles { margin-top: 14px; }
+      figure { padding: 17px; column-gap: 14px; }
+      .plot { gap: 2px; height: 64px; }
+      article { grid-template-columns: 1fr; gap: 9px; padding: 20px 0 22px; }
+      .venue-block { display:flex; flex-wrap:wrap; align-items:baseline; gap: 11px; }
+      .venue, .format { margin: 0; }
+      footer { grid-template-columns: 1fr; gap: 15px; padding-block: 28px 44px; }
+      .contact-link { justify-self: start; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+    @media print {
+      :root { --paper: white; --ink: black; }
+      .wrap { width: 100%; } header, figure, .skip { display: none; }
+      .hero { display: block; padding: 12px 0 22px; }
+      article { break-inside: avoid; padding: 11px 0; }
+      .publications { padding-top: 12px; }
+      footer { margin: 8px 0; padding: 12px 0; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#about">Skip to content</a>
+  <header class="wrap">
+    <a class="mark" href="#about" aria-label="Yuan Dong, home">YD</a>
+    <nav aria-label="Main navigation"><a href="#about">About</a><a href="#publications">Publications</a><a href="#contact">Contact</a></nav>
+  </header>
+  <main class="wrap">
+    <section class="hero" id="about" aria-labelledby="name">
+      <div>
+        <h1 id="name">Yuan Dong <span lang="zh-Hans">董远</span></h1>
+        <p class="affiliation">PhD student · University of Science and Technology of China</p>
+        <p class="intro">I study how visual models learn from the examples they see least. In long-tailed recognition, I’m interested in what a model retains from a rare example after it has seen hundreds of common ones.</p>
+        <p class="interests">My broader interests include transfer learning, low-shot learning, and continual learning. I’m also beginning to explore physical AI and world models.</p>
+        <div class="profiles" aria-label="Academic profiles and email">
+          <a href="mailto:dongyuan01221@gmail.com">Email</a>
+          <a href="https://scholar.google.com/citations?user=GeqlOTQAAAAJ">Google Scholar</a>
+          <a href="https://github.com/ddddddy1221">GitHub</a>
+        </div>
+      </div>
+      <figure aria-label="Illustration of a long-tailed distribution: a few classes have many examples and many classes have few.">
+        <figcaption>The long tail<span class="axis-title">Examples per class</span></figcaption>
+        <div aria-hidden="true">
+          <div class="plot">
+            <i style="--height:100%"></i><i style="--height:78%"></i><i style="--height:61%"></i><i style="--height:48%"></i>
+            <i style="--height:39%"></i><i style="--height:32%"></i><i style="--height:27%"></i><i style="--height:23%"></i>
+            <i style="--height:20%"></i><i style="--height:18%"></i><i style="--height:16%"></i><i style="--height:14%"></i>
+            <i style="--height:12%"></i><i style="--height:11%"></i><i style="--height:10%"></i><i style="--height:9%"></i>
+            <i style="--height:8%"></i><i style="--height:7%"></i><i style="--height:6%"></i><i style="--height:6%"></i>
+            <i style="--height:5%"></i><i style="--height:5%"></i><i style="--height:4%"></i><i style="--height:4%"></i>
+          </div>
+          <div class="axis"><span>Frequent</span><span>Rare</span></div>
+        </div>
+      </figure>
+    </section>
+    <section class="publications" id="publications" aria-labelledby="pub-title">
+      <div class="section-heading">
+        <h2 id="pub-title">Selected publications</h2>
+        <p>I am a first or co-first author on the papers below.</p>
+      </div>
+      <!-- Each article has its own stable anchor for conference and email links. -->
+      <article id="tailcon">
+        <div class="venue-block"><div class="venue">NeurIPS 2026</div><div class="format spotlight">Spotlight</div></div>
+        <div>
+          <h3><a href="https://openreview.net/forum?id=3CZgBtaFyo">TailCon: Mitigating Tail Signal Erosion through Memory Consolidation for Long-Tailed Recognition</a></h3>
+          <p>Updates from common classes can wash out what a classifier learned from a rare example. TailCon saves rare and uncertain examples in memory and periodically uses them to teach the classifier.</p>
+          <div class="resources"><a aria-label="TailCon paper on OpenReview" href="https://openreview.net/forum?id=3CZgBtaFyo">Paper</a></div>
+        </div>
+      </article>
+      <article id="basiclt">
+        <div class="venue-block"><div class="venue">NeurIPS 2026</div><div class="format">Poster</div></div>
+        <div>
+          <h3><a href="https://openreview.net/forum?id=kDIQv2X2Ly">BasicLT: Basic-Level Abstraction and Selective Differentiation for Long-Tailed Recognition</a></h3>
+          <p>How fine a distinction can a classifier learn from a handful of images? BasicLT first learns what related classes share, then refines the distinctions that the available examples support.</p>
+          <div class="resources"><a aria-label="BasicLT paper on OpenReview" href="https://openreview.net/forum?id=kDIQv2X2Ly">Paper</a></div>
+        </div>
+      </article>
+      <article id="u-mof">
+        <div class="venue-block"><div class="venue">NeurIPS 2026</div><div class="format">Poster</div></div>
+        <div>
+          <h3><a href="https://openreview.net/forum?id=hwDAQJu6Fl">U-MOF: Uncertainty-Guided Parameter-Efficient Multi-Objective Fine-Tuning for Long-Tailed Recognition</a></h3>
+          <p>U-MOF uses uncertainty across a committee of experts to decide which training objectives to emphasize, adapting a shared visual model with lightweight adapters.</p>
+          <div class="resources"><a aria-label="U-MOF paper on OpenReview" href="https://openreview.net/forum?id=hwDAQJu6Fl">Paper</a></div>
+        </div>
+      </article>
+      <article id="guide">
+        <div class="venue-block"><div class="venue">ICLR 2026</div></div>
+        <div>
+          <h3><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/2bd6c9e37df10754a8f5286fca465a80-Abstract-Conference.html">GUIDE: Gated Uncertainty-Informed Disentangled Experts for Long-tailed Recognition</a></h3>
+          <p>An expert can be uncertain because it lacks experience or because the image itself is ambiguous. GUIDE separates these signals to guide how individual experts adapt.</p>
+          <div class="resources"><a aria-label="GUIDE paper in the ICLR proceedings" href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/2bd6c9e37df10754a8f5286fca465a80-Abstract-Conference.html">Paper</a></div>
+        </div>
+      </article>
+      <article id="aeed">
+        <div class="venue-block"><div class="venue">AAAI 2026</div></div>
+        <div>
+          <h3><a href="https://doi.org/10.1609/aaai.v40i25.39226">Learning Dynamics as Feedback: An Adaptive Entropy Flow Dynamics Framework for Long-tailed Human Action Recognition</a></h3>
+          <p>AEED tracks how predictions change during training and adjusts the loss weight for each action class, giving more attention to actions the model still struggles to recognize.</p>
+          <div class="resources"><a aria-label="AEED paper" href="https://doi.org/10.1609/aaai.v40i25.39226">Paper</a><a aria-label="AEED repository on GitHub" href="https://github.com/ddddddy1221/AEED">GitHub</a></div>
+        </div>
+      </article>
+      <article id="manidream">
+        <div class="venue-block"><div class="venue"><abbr title="International Journal of Computer Vision">IJCV</abbr> 2026</div></div>
+        <div>
+          <h3><a href="https://doi.org/10.1007/s11263-026-02988-9">ManiDream: Manifold Completion via Prototype-Anchored Dreaming for Long-Tailed Visual Recognition</a></h3>
+          <p>With few training images, a rare class may occupy only a small part of its feature space. ManiDream uses class prototypes to generate additional features in these sparsely observed regions.</p>
+          <div class="resources"><a aria-label="ManiDream journal article" href="https://doi.org/10.1007/s11263-026-02988-9">Paper</a><a aria-label="ManiDream repository on GitHub" href="https://github.com/ddddddy1221/ManiDream">GitHub</a></div>
+        </div>
+      </article>
+    </section>
+  </main>
+  <footer class="wrap" id="contact" aria-labelledby="contact-title">
+    <div><h2 id="contact-title">Get in touch</h2>
+    <p>I’d love to hear from people working on rare categories, learning from limited data, or world models.</p></div>
+    <a class="contact-link" href="mailto:dongyuan01221@gmail.com">dongyuan01221@gmail.com</a>
+  </footer>
+</body>
+</html>
