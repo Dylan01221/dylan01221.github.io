@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf9f5">
+  <meta name="theme-color" content="#f8f9fd">
   <meta name="description" content="Research and publications by Yuan Dong, a PhD student at USTC working on long-tailed visual recognition, memory consolidation, adaptive experts, and early action prediction.">
   <meta property="og:title" content="Yuan Dong (董远) · Machine Learning Research">
   <meta property="og:description" content="Research, publications, and academic background. University of Science and Technology of China.">
@@ -14,14 +14,16 @@
   <style>
     :root {
       color-scheme: light;
-      --page: #faf9f5; --paper: #fffefa; --ink: #252741; --muted: #595968;
-      --accent: #454aa0; --copper: #9b4936; --rule: #d9d8df; --tint: #f0eef8;
+      --page: #f8f9fd; --paper: white; --ink: #172443; --muted: #4e586f;
+      --accent: #4745b1; --copper: #9e3a32; --rule: #dce1ef;
+      --spectrum: linear-gradient(98deg, #16868a, #5289e6 36%, #855fc9 64%, #f37b56);
       --serif: "STIX Two Text", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
       --sans: "Inter", "Helvetica Neue", Arial, sans-serif;
     }
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 92px; }
-    body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.6 var(--sans); }
+    body { margin: 0; background: radial-gradient(ellipse 580px 410px at 2% 0, #e6efef, transparent), radial-gradient(ellipse 680px 550px at 93% 3%, #ede9fa, transparent), var(--page); color: var(--ink); font: 16px/1.6 var(--sans); }
+    ::selection { color: #172443; background: #bdecf1; }
     a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .19em; }
     a:hover { color: var(--copper); }
     a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--copper); outline-offset: 4px; }
@@ -32,67 +34,101 @@
     .skip { position: fixed; top: -70px; left: 16px; z-index: 5; padding: 9px 15px; background: white; }
     .skip:focus { top: 10px; }
     .shell { width: min(1250px, calc(100% - 80px)); margin-inline: auto; }
-    .mast { position: sticky; inset-block-start: 0; z-index: 3; border-top: 3px solid #3a3966; border-bottom: 1px solid var(--rule); background: rgba(250,249,245,.97); }
+    .mast { position: sticky; inset-block-start: 0; z-index: 3; border-bottom: 1px solid var(--rule); background: rgba(255,255,255,.96); }
+    .mast::before { content: ""; display: block; height: 3px; background: var(--spectrum); }
     .mast-inner { min-height: 65px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
     .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); font: 600 19px/1 var(--serif); text-decoration: none; }
-    .brand-mark { display: grid; place-items: center; width: 31px; height: 31px; background: #39385f; color: white; border-radius: 50%; font: italic 17px/1 Georgia,serif; letter-spacing: -.09em; padding-right: 2px; }
+    .brand-mark { display: grid; place-items: center; width: 32px; height: 32px; background: linear-gradient(144deg,#127b86,#334e9d 54%,#7352b8); color: white; border-radius: 50%; font: italic 18px/1 Georgia,serif; letter-spacing: -.09em; padding-right: 2px; }
     .mast nav { display: flex; align-items: stretch; gap: clamp(14px,2.7vw,35px); align-self: stretch; }
     .mast nav a { align-content: center; color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 550; border-bottom: 2px solid transparent; padding: 0 1px; }
     .mast nav a:hover, .mast nav a[aria-current] { color: var(--accent); border-bottom-color: var(--accent); }
-    .nav-short { display: none; }
-    .layout { display: grid; grid-template-columns: clamp(202px,19.1vw,248px) minmax(0,1fr); gap: clamp(30px,4.1vw,64px); align-items: start; padding: 40px 0 50px; }
+    .nav-short, .nav-compact { display: none; }
+    .layout { display: grid; grid-template-columns: clamp(202px,19.1vw,248px) minmax(0,1fr); gap: clamp(30px,4.1vw,64px); align-items: start; padding: 34px 0 50px; }
     .profile { position: sticky; top: 103px; padding: 7px 20px 8px 0; }
-    .seal { display: inline-flex; align-items: center; justify-content: center; border: 1px solid #ae6b59; padding: 4px 8px; border-radius: 3px; color: var(--copper); font: 550 19px/1.05 "Songti SC","STSong","Noto Serif CJK SC",serif; letter-spacing: .04em; }
+    .seal { display: inline-flex; align-items: center; justify-content: center; padding: 6px 8px; border-radius: 4px 3px 4px 3px; color: #fff9ed; background: #b83e33; box-shadow: inset 0 0 0 2px #b83e33, inset 0 0 0 3px #f7cec1; transform: rotate(-3deg); font: 600 19px/1.15 "Songti SC","STSong","Noto Serif CJK SC",serif; letter-spacing: .04em; }
     .profile h1 { font-size: clamp(36px,3.15vw,47px); letter-spacing: -.055em; line-height: 1.07; margin: 13px 0 12px; white-space: nowrap; }
-    .role { font-size: 15px; font-weight: 650; }
+    .role { font-size: 15px; font-weight: 650; color: #166864; }
     .institution { display: block; max-width: 24ch; margin-top: 3px; font-size: 15px; line-height: 1.48; color: var(--muted); text-decoration: none; }
     .institution:hover { text-decoration: underline; }
     .profile-links { display: grid; gap: 0; border-top: 1px solid var(--rule); padding-top: 12px; margin-top: 23px; }
-    .profile-links a { display: flex; justify-content: space-between; align-items: baseline; font-weight: 550; font-size: 14px; padding: 5px 0; color: var(--ink); text-decoration: none; }
+    .profile-links a { display: flex; justify-content: space-between; align-items: baseline; font-weight: 550; font-size: 14px; padding: 6px 0; color: var(--ink); text-decoration: none; }
     .profile-links a:hover { color: var(--accent); text-decoration: underline; }
     .out { color: var(--accent); margin-left: .22em; font: 400 .95em var(--sans); }
     .identity-email { display: inline-block; overflow-wrap: anywhere; color: var(--accent); margin-top: 16px; font-size: 14px; }
     main { min-width: 0; }
-    .hero { display: grid; grid-template-columns: minmax(0,1.07fr) minmax(0,.93fr); align-items: center; gap: 4px; overflow: hidden;
-      border: 1px solid #d8d7e6; border-radius: 10px; background: linear-gradient(110deg,#f8f6f6 0%,#f0eff7 49%,#e7eafa 100%); padding: clamp(24px,3vw,42px); }
-    .hero h2 { line-height: .99; letter-spacing: -.059em; font-size: clamp(37px,4.4vw,65px); }
-    .hero h2 em { font-weight: inherit; color: #4e508d; white-space: nowrap; }
-    .hero p { margin-top: 18px; color: #484858; max-width: 40ch; font-size: clamp(15px,1.17vw,17px); line-height: 1.58; }
-    .hero-link { display: inline-flex; align-items: center; gap: 7px; margin-top: 13px; font-size: 13px; font-weight: 650; }
+    .hero {
+      display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+      align-items: center; gap: 8px; overflow: hidden; padding: clamp(24px,3vw,42px);
+      border-radius: 19px; color: white;
+      background: radial-gradient(ellipse 56% 116% at 98% 66%, #4b357b77, transparent),
+                  radial-gradient(ellipse 55% 100% at 63% 0%, #17568d77, transparent),
+                  linear-gradient(119deg, #0f1935, #15254f 70%, #242354);
+      box-shadow: 0 14px 34px -20px #1e255d77;
+    }
+    .hero h2 { line-height: 1.01; letter-spacing: -.053em; font-size: clamp(37px,4.25vw,62px); }
+    .hero h2 em { display: block; font-weight: inherit; color: #99ede8; white-space: nowrap; }
+    @supports (background-clip: text) {
+      .hero h2 em { background: linear-gradient(105deg, #85f2e2 6%, #a9d7ff 48%, #d9b6fb 86%); background-clip: text; color: transparent; }
+    }
+    .hero p { margin-top: 17px; color: #e0e6f6; max-width: 39ch; font-size: clamp(15px,1.14vw,17px); line-height: 1.58; }
+    .hero-link { display: inline-flex; align-items: center; gap: 12px; margin-top: 21px; border-radius: 8px; background: #e4f9f7; color: #112649; padding: 9px 15px; font-size: 13px; font-weight: 650; text-decoration: none; }
+    .hero-link span { font-size: 18px; line-height: 1; }
+    .hero-link:hover { background: white; color: var(--accent); }
+    .hero-link:focus-visible { outline-color: #9ff6f0; }
     .pub-intro { color: var(--muted); font-size: 14px; }
-    .hero figure { min-width: 0; margin: 10px -6px 0 0; }
+    .hero figure { min-width: 0; margin: 0 -16px 0 -9px; }
     .hero img { display: block; width: 100%; height: auto; }
-    .hero figcaption { margin: 5px 4% 0; color: #5c5872; display: flex; justify-content: space-between; gap: 8px; font-size: 11px; }
-    .section { margin-top: clamp(36px,4.2vw,60px); }
-    .section-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 10px 18px; margin-bottom: 19px; border-bottom: 1px solid #bdbdc9; padding-bottom: 11px; }
+    .hero figcaption { margin: 2px 6% 0; color: #e1e5f5; display: flex; justify-content: space-between; gap: 8px; font-size: 12px; }
+    .hero figcaption span::before { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 6px 1px 0; border-radius: 50%; background: #7ff6fc; }
+    .hero figcaption span:last-child::before { background: #ffcc92; }
+    .section { margin-top: clamp(36px,3.6vw,50px); }
+    .section-head { position: relative; display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 10px 18px; margin-bottom: 19px; border-bottom: 1px solid #ccd2e1; padding-bottom: 11px; }
+    .section-head::after { content: ""; position: absolute; bottom: -1px; left: 0; height: 2px; width: 62px; background: var(--spectrum); }
     .section-head h2, .contact h2 { font-size: clamp(32px,3.2vw,45px); line-height: 1.1; letter-spacing: -.054em; }
-    .research-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 13px; }
-    .topic { display: flex; flex-direction: column; border: 1px solid var(--rule); border-top: 3px solid var(--theme); border-radius: 3px 3px 7px 7px; background: var(--paper); padding: 18px 16px 16px; }
-    .topic h3 { font-size: clamp(21px,1.75vw,26px); line-height: 1.12; letter-spacing: -.026em; }
+    .research-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 15px; }
+    .topic { --inset: 18px; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--rule); border-radius: 13px; box-shadow: 0 5px 16px -12px #26325455; background: var(--paper); padding: 0 var(--inset) 18px; }
+    .topic::before {
+      content: ""; display: block; margin: 0 calc(-1 * var(--inset)) 12px;
+      aspect-ratio: 360 / 104; background: url("topics.webp") center var(--strip) / 100% 300% no-repeat;
+    }
+    .topic h3 { font-size: clamp(21px,1.71vw,26px); line-height: 1.14; letter-spacing: -.025em; color: var(--theme); }
     .topic p { margin-top: 10px; font-size: 14px; line-height: 1.55; color: var(--muted); }
     .topic .ref-line { font-size: 12px; line-height: 1.6; margin-top: auto; padding-top: 13px; color: var(--theme); }
     .ref-line a { color: inherit; font-weight: 600; }
-    .topic--memory { --theme: #505398; } .topic--experts { --theme: #427164; } .topic--agents { --theme: #96503d; }
+    .topic--memory { --theme: #483c95; --strip: 0%; }
+    .topic--experts { --theme: #06665e; --strip: 50%; }
+    .topic--agents { --theme: #923d2a; --strip: 100%; }
     .news { list-style: none; margin: 0; padding: 0; }
-    .news li { display: grid; grid-template-columns: 85px minmax(0,1fr); column-gap: 20px; padding: 11px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+    .news li { position: relative; display: grid; grid-template-columns: 85px minmax(0,1fr); column-gap: 16px; padding: 11px 0 11px 23px; align-items: baseline; }
+    .news li::before { content: ""; position: absolute; top: 0; bottom: 0; left: 4px; width: 1px; background: #c9cce1; }
+    .news li:first-child::before { top: 11px; }
+    .news li:last-child::before { bottom: auto; height: 22px; }
+    .news li::after { content: ""; position: absolute; top: 19px; left: 1px; width: 7px; height: 7px; border-radius: 50%; background: #8076bf; }
+    .news li:first-child::after { top: 9px; background: #d15e38; box-shadow: 0 0 0 4px #fae3d9; }
     .news li:first-child { padding-top: 1px; }
-    .news time { font-size: 13px; font-weight: 650; color: var(--copper); font-variant-numeric: tabular-nums; }
+    .news time { font-size: 13px; font-weight: 650; color: #454783; font-variant-numeric: tabular-nums; }
+    .news li:first-child time { color: var(--copper); }
     .news p { line-height: 1.5; color: #444454; font-size: 15px; }
     .news a { font-weight: 550; }
     .filters { display: flex; gap: 4px; flex-wrap: wrap; }
     .filters[hidden], [hidden] { display: none !important; }
     .filters button { cursor: pointer; background: transparent; border: 1px solid transparent; border-radius: 30px; color: var(--muted); font-size: 13px; padding: 5px 12px; min-height: 32px; }
     .filters button:hover { border-color: var(--rule); }
-    .filters button[aria-pressed="true"] { background: var(--ink); color: white; }
+    .filters button[aria-pressed="true"] { background: #384780; color: white; }
     .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
     .year-group { display: grid; grid-template-columns: 63px minmax(0,1fr); gap: 17px; margin-top: 26px; }
-    .year-group > h3 { color: #595a75; font-size: 25px; line-height: 1; letter-spacing: -.045em; position: sticky; top: 95px; align-self: start; padding-top: 3px; }
-    .publication { padding: 20px 0; border-top: 1px solid var(--rule); }
+    .year-group > h3 { color: #4e5299; font-size: 25px; line-height: 1; letter-spacing: -.045em; position: sticky; top: 95px; align-self: start; padding-top: 3px; }
+    .publication { padding: 23px 0; border-top: 1px solid var(--rule); }
     .publication:first-child { padding-top: 0; border-top: 0; }
-    .venue-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px 11px; margin-bottom: 6px; }
-    .venue { font-size: 12px; font-weight: 720; color: var(--accent); }
+    .venue-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px 11px; margin-bottom: 9px; }
+    .venue { display: inline-block; border-radius: 5px; padding: 3px 9px; font-size: 12px; font-weight: 700; color: #45577b; background: #e6eaf3; }
+    .neurips { color: #533399; background: #ece4fb; }
+    .iclr { color: #0b6459; background: #d8f1e9; }
+    .cvpr { color: #1b5594; background: #deebff; }
+    .aaai { color: #97374b; background: #fbe2e7; }
+    .journal { color: #235f85; background: #e0effa; }
     .presentation { font-size: 12px; color: var(--muted); }
-    .spot { color: #8c402d; font-weight: 650; }
+    .spot { color: #894117; font-weight: 700; background: #ffebcb; padding: 3px 9px; border-radius: 5px; }
     .spot::before { content: "✦"; margin-right: 4px; }
     .publication h4 { font-size: clamp(22px,2vw,28px); letter-spacing: -.027em; line-height: 1.19; text-wrap: pretty; }
     .publication h4 a { color: var(--ink); text-decoration: none; }
@@ -113,16 +149,24 @@
     .citation { background: #f4f3f8; }
     .citation pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); font: 12px/1.55 ui-monospace,monospace; }
     .citation button { font-size: 12px; margin-top: 10px; padding: 5px 10px; cursor: pointer; background: var(--paper); border: 1px solid #aaa8bc; border-radius: 4px; }
-    .background-grid { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,.95fr); gap: clamp(16px,4vw,52px); }
+    .background-grid { display: grid; grid-template-columns: minmax(0,1.18fr) minmax(285px,1fr); gap: clamp(16px,3vw,40px); align-items: start; }
     .background-grid h3 { font-size: 24px; letter-spacing: -.025em; line-height: 1.15; margin-bottom: 12px; }
     .history { list-style: none; margin: 0; padding: 0; }
     .history li { position: relative; padding: 0 0 17px 18px; border-left: 1px solid #d8d6e3; margin-left: 3px; }
-    .history li::before { content: ""; width: 7px; height: 7px; position: absolute; background: #7875a7; left: -4px; top: 7px; border-radius: 50%; }
+    .history li::before { content: ""; width: 7px; height: 7px; position: absolute; background: #5d62ae; left: -4px; top: 7px; border-radius: 50%; }
+    .history li:first-child::before { background: #168476; box-shadow: 0 0 0 4px #d8f2eb; }
     .history li:last-child { border-left-color: transparent; padding-bottom: 0; }
-    .history strong, .service-role { display: block; font-size: 15px; font-weight: 650; }
+    .history strong, .service-role { display: block; font: 650 15px/1.6 var(--sans); }
     .history small { font-size: 12px; color: var(--copper); display: block; margin: 1px 0 0; }
-    .history p, .service p { color: var(--muted); font-size: 14px; }
-    .contact { border-top: 2px solid #89879e; margin-top: 40px; padding-top: 24px; }
+    .history p { color: var(--muted); font-size: 14px; }
+    .service { border: 1px solid var(--rule); border-radius: 14px; padding: clamp(16px,2vw,25px); background: linear-gradient(132deg, #fff 53%, #eeeffd); }
+    .review-years { margin-top: 6px; }
+    .review-years > div { display: grid; grid-template-columns: 46px 1fr; align-items: baseline; gap: 9px; padding: 12px 0; }
+    .review-years > div + div { border-top: 1px solid var(--rule); padding-bottom: 0; }
+    .review-years dt { font-size: 14px; font-weight: 650; font-variant-numeric: tabular-nums; }
+    .review-years dd { display: flex; flex-wrap: wrap; gap: 6px; }
+    .contact { position: relative; margin-top: 40px; padding-top: 24px; }
+    .contact::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: var(--spectrum); }
     .contact h2 { font-size: 30px; }
     .contact p { color: var(--muted); margin-top: 8px; max-width: 75ch; font-size: 15px; }
     .contact a { display: inline-block; margin-top: 8px; }
@@ -130,8 +174,12 @@
       .shell { width: calc(100% - 48px); }
       .layout { grid-template-columns: 185px minmax(0,1fr); gap: 30px; }
       .profile { padding-right: 4px; }
-      .topic { padding: 15px 13px; }
+      .topic { --inset: 14px; }
       .hero { padding: 27px 24px; }
+    }
+    @media (max-width: 720px) {
+      .nav-desktop { display: none; }
+      .nav-compact { display: inline; }
     }
     @media (max-width: 860px) {
       .layout { grid-template-columns: 1fr; gap: 22px; padding-top: 28px; }
@@ -145,7 +193,7 @@
       .profile-links a { font-size: 13px; gap: 8px; padding: 2px 0; }
       .identity-email { margin-top: 4px; font-size: 13px; }
       .profile-address { grid-column: 1; grid-row: 2; }
-      .hero h2 { font-size: clamp(42px,6.8vw,58px); }
+      .hero h2 { font-size: clamp(39px,6.6vw,56px); }
     }
     @media (max-width: 620px) {
       html { scroll-padding-top: 60px; }
@@ -161,35 +209,53 @@
       .profile-links { display: flex; flex-wrap: wrap; gap: 8px 17px; margin-top: 10px; }
       .profile-links a { display: inline; }
       .identity-email { margin-top: 7px; }
-      .hero { grid-template-columns: minmax(0,1fr); padding: 22px 23px 14px; }
+      .hero { grid-template-columns: minmax(0,1fr); gap: 0; padding: 23px 21px 17px; border-radius: 14px; }
       .hero h2 { font-size: clamp(35px,7.2vw,44px); }
       .hero p { max-width: none; margin-top: 10px; font-size: 15px; }
-      .hero figure { width: min(100%,300px); margin: 4px auto 0; }
-      .hero figcaption { font-size: 10px; }
-      .research-grid { grid-template-columns: 1fr; gap: 9px; }
-      .topic { border-top: 1px solid var(--rule); border-left: 3px solid var(--theme); padding: 14px 16px; }
+      .hero-link { margin-top: 13px; padding: 8px 13px; }
+      .hero figure { width: min(100%,326px); margin: 12px auto 0; }
+      .hero figcaption { margin: 0 2%; font-size: 11px; }
+      .research-grid { grid-template-columns: 1fr; gap: 14px; }
+      .topic { --inset: 17px; padding-bottom: 16px; }
+      .topic::before { margin-bottom: 9px; }
       .topic p { margin-top: 5px; }
       .topic .ref-line { padding-top: 8px; }
       .section { margin-top: 33px; }
       .section-head { margin-bottom: 16px; }
-      .news li { grid-template-columns: 66px minmax(0,1fr); column-gap: 12px; }
+      .news li { grid-template-columns: 61px minmax(0,1fr); column-gap: 10px; padding-left: 18px; }
       .news p { font-size: 14px; } .news time { font-size: 12px; }
       .year-group { display: block; margin-top: 18px; }
       .year-group > h3 { position: static; font-size: 21px; margin-bottom: 12px; }
       .publication { padding: 17px 0; }
       .background-grid { grid-template-columns: 1fr; gap: 22px; }
     }
-    @media (min-width: 470px) and (max-width: 620px) {
+    @media (min-width: 530px) and (max-width: 620px) {
       .hero { grid-template-columns: 1.2fr .8fr; gap: 10px; }
+      .hero figcaption { font-size: 10px; gap: 3px; }
     }
     @media (max-width: 380px) {
       .nav-full { display: none; }
       .nav-short { display: inline; }
       .mast nav { margin-left: 4px; }
     }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .topic, .hero img, .hero-link span, .profile-links .out { transition: transform .35s ease, box-shadow .35s ease; }
+      .topic:is(:hover,:focus-within) { transform: translateY(-3px); box-shadow: 0 11px 26px -16px #273b7766; }
+      .hero figure:hover img { transform: scale(1.035); }
+      .hero-link:hover span { transform: translateY(2px); }
+      .profile-links a:hover .out { transform: translate(2px,-2px); }
+    }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media (forced-colors: active) {
+      .hero h2 em { color: CanvasText; }
+      .topic::before { display: none; }
+      .topic { padding-top: var(--inset); }
+    }
     @media print {
-      .mast,.skip,.profile-links,.filters,.resources,.hero figure { display: none !important; }
+      .mast,.skip,.profile-links,.filters,.resources,.hero figure,.hero-link,.topic::before { display: none !important; }
+      body, .hero, .topic, .service { background: white; box-shadow: none; }
+      .hero h2, .hero h2 em, .hero p { color: var(--ink); }
+      .seal { background: white; color: var(--copper); box-shadow: none; }
       .shell { width: 100%; } .layout, .hero, .research-grid, .year-group, .profile { display: block; }
       .profile,.year-group > h3 { position: static; }
       .hero { margin-top: 12px; padding: 14px; } .section { margin-top: 20px; }
@@ -206,7 +272,11 @@
     <div class="mast-inner shell">
       <a class="brand" href="#top" aria-label="Yuan Dong, home"><span class="brand-mark" aria-hidden="true">yd</span><span class="brand-name">Yuan Dong</span></a>
       <nav aria-label="Page sections">
-        <a href="#about">About</a><a href="#research">Research</a><a href="#news">News</a><a href="#publications"><span class="nav-full">Publications</span><span class="nav-short">Papers</span></a><a href="#background"><span class="nav-full">Background</span><span class="nav-short">Bio</span></a>
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#news">News</a>
+        <a href="#publications"><span class="nav-full">Publications</span><span class="nav-short">Papers</span></a>
+        <a href="#background"><span class="nav-full"><span class="nav-desktop">Education &amp; service</span><span class="nav-compact">Background</span></span><span class="nav-short">Bio</span></a>
       </nav>
     </div>
   </header>
@@ -232,7 +302,7 @@
           <a class="hero-link" href="#publications">Browse publications <span aria-hidden="true">↓</span></a>
         </div>
         <figure>
-          <img src="class-frequency.webp" width="1000" height="551" alt="A family of illustrative class-frequency curves drops steeply at the head and flattens along the tail.">
+          <img src="class-frequency.webp?v=2" width="1080" height="666" fetchpriority="high" alt="Illustrative long-tailed class distributions, with a few frequent classes in cyan and many rare classes in gold.">
           <figcaption><span>Frequent classes</span><span>Rare classes</span></figcaption>
         </figure>
       </section>
@@ -283,7 +353,7 @@
           <h3>2026</h3>
           <div>
             <article class="publication" id="tailcon" data-kind="conference">
-              <div class="venue-line"><span class="venue">NeurIPS</span><span class="presentation spot">Spotlight</span></div>
+              <div class="venue-line"><span class="venue neurips">NeurIPS</span><span class="presentation spot">Spotlight</span></div>
               <h4><a href="https://openreview.net/forum?id=3CZgBtaFyo">TailCon: Mitigating Tail Signal Erosion through Memory Consolidation for Long-Tailed Recognition</a></h4>
               <p class="authors"><strong>Yuan Dong</strong>, Di Wu, Zhe Zhao, Liheng Yu, Xiaofeng Cao, Pengkun Wang, Yang Wang</p>
               <p class="synopsis">An update from a rare class can fade before a second example appears. TailCon saves rare and uncertain representations in episodic memory, then periodically distills that evidence into the classifier.</p>
@@ -303,7 +373,7 @@
               </div>
             </article>
             <article class="publication" id="basiclt" data-kind="conference">
-              <div class="venue-line"><span class="venue">NeurIPS</span><span class="presentation">Poster</span></div>
+              <div class="venue-line"><span class="venue neurips">NeurIPS</span><span class="presentation">Poster</span></div>
               <h4><a href="https://openreview.net/forum?id=kDIQv2X2Ly">BasicLT: Basic-Level Abstraction and Selective Differentiation for Long-Tailed Recognition</a></h4>
               <p class="authors"><strong>Yuan Dong</strong>, Di Wu, Zhe Zhao, Liheng Yu, Xiaofeng Cao, Pengkun Wang, Yang Wang</p>
               <p class="synopsis">Two rare species can be hard to tell apart even when their broader family is recognizable. BasicLT learns that shared structure first, then uses family-level confidence to guide finer distinctions.</p>
@@ -323,7 +393,7 @@
               </div>
             </article>
             <article class="publication" id="u-mof" data-kind="conference">
-              <div class="venue-line"><span class="venue">NeurIPS</span><span class="presentation">Poster</span></div>
+              <div class="venue-line"><span class="venue neurips">NeurIPS</span><span class="presentation">Poster</span></div>
               <h4><a href="https://openreview.net/forum?id=hwDAQJu6Fl">U-MOF: Uncertainty-Guided Parameter-Efficient Multi-Objective Fine-Tuning for Long-Tailed Recognition</a></h4>
               <p class="authors">Di Wu<sup>*</sup>, <strong>Yuan Dong</strong><sup>*</sup>, Zhe Zhao, Liheng Yu, Xiaofeng Cao, Pengkun Wang, Yang Wang</p><p class="credit">* Equal contribution.</p>
               <p class="synopsis">When experts disagree about an image, which training objective should receive more weight? U-MOF uses uncertainty across the experts to route objectives and tunes lightweight residual adapters on a shared backbone.</p>
@@ -343,7 +413,7 @@
               </div>
             </article>
             <article class="publication" id="manidream" data-kind="journal">
-              <div class="venue-line"><span class="venue">International Journal of Computer Vision</span></div>
+              <div class="venue-line"><span class="venue journal">International Journal of Computer Vision</span></div>
               <h4><a href="https://doi.org/10.1007/s11263-026-02988-9">ManiDream: Manifold Completion via Prototype-Anchored Dreaming for Long-Tailed Visual Recognition</a></h4>
               <p class="authors"><strong>Yuan Dong</strong>, Zhe Zhao, Liheng Yu, Di Wu, Pengkun Wang, Yang Wang</p>
               <p class="synopsis">A few training images leave gaps in the features a classifier associates with a rare class. ManiDream generates additional features around class prototypes to fill some of those gaps.</p>
@@ -356,7 +426,7 @@
               </div>
             </article>
             <article class="publication" id="guide" data-kind="conference">
-              <div class="venue-line"><span class="venue">ICLR</span></div>
+              <div class="venue-line"><span class="venue iclr">ICLR</span></div>
               <h4><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/2bd6c9e37df10754a8f5286fca465a80-Abstract-Conference.html">GUIDE: Gated Uncertainty-Informed Disentangled Experts for Long-tailed Recognition</a></h4>
               <p class="authors"><strong>Yuan Dong</strong>, Zhe Zhao, Liheng Yu, Di Wu, Pengkun Wang</p>
               <p class="synopsis">An expert may hesitate because the image is ambiguous or because it has seen too few examples. GUIDE distinguishes these sources of uncertainty and uses them to guide how individual experts specialize.</p>
@@ -369,7 +439,7 @@
               </div>
             </article>
             <article class="publication" id="aeed" data-kind="conference">
-              <div class="venue-line"><span class="venue">AAAI</span></div>
+              <div class="venue-line"><span class="venue aaai">AAAI</span></div>
               <h4><a href="https://doi.org/10.1609/aaai.v40i25.39226">Learning Dynamics as Feedback: An Adaptive Entropy Flow Dynamics Framework for Long-tailed Human Action Recognition</a></h4>
               <p class="authors"><strong>Yuan Dong</strong>, Zhe Zhao, Liheng Yu, Di Wu, Pengkun Wang</p>
               <p class="synopsis">AEED tracks how predictions for each action class change over training. That feedback adjusts class-specific loss weights so rare actions can receive attention when learning stalls.</p>
@@ -388,7 +458,7 @@
           <h3>2025</h3>
           <div>
             <article class="publication" id="tcd-gcn-light" data-kind="journal">
-              <div class="venue-line"><span class="venue">Expert Systems with Applications</span></div>
+              <div class="venue-line"><span class="venue journal">Expert Systems with Applications</span></div>
               <h4><a href="https://doi.org/10.1016/j.eswa.2025.126931">TCD-GCN-Light: A Lightweight Temporal-Channel Decoupling Graph Convolutional Network for human early action prediction based on channel fusion</a></h4>
               <p class="authors">Xianshan Li, <strong>Yuan Dong</strong>, Guoliang Jia, Fengda Zhao, Pengwei Zhang</p>
               <p class="synopsis">Can a model recognize an action before the movement finishes? A lightweight graph network combines joint positions, bone structure, and velocity to predict actions from partial skeleton sequences.</p>
@@ -406,7 +476,7 @@
           <h3>2024</h3>
           <div>
             <article class="publication" id="adal-gcn" data-kind="conference">
-              <div class="venue-line"><span class="venue">PRCV</span></div>
+              <div class="venue-line"><span class="venue prcv">PRCV</span></div>
               <h4><a href="https://doi.org/10.1007/978-981-97-8795-1_1">ADAL-GCN: Action Description Aided Learning Graph Convolution Network for Early Action Prediction</a></h4>
               <p class="authors">Xianshan Li, <strong>Yuan Dong</strong>, Xingxing Ning, Pengwei Zhang, Fengda Zhao</p>
               <p class="synopsis">The opening frames of different human actions can look alike. This work uses action descriptions to guide a skeleton-based model toward the movements that distinguish them.</p>
@@ -433,7 +503,27 @@
               <li><strong>Undergraduate studies</strong><p>Anhui University</p><small>2017–2021</small></li>
             </ol>
           </div>
-          <div class="service" id="service"><h3>Academic service</h3><span class="service-role">Conference reviewer</span><p>Neural Information Processing Systems (NeurIPS), 2026</p></div>
+          <section class="service" id="service" aria-labelledby="service-heading">
+            <h3 id="service-heading">Academic service</h3>
+            <h4 class="service-role">Conference reviewer</h4>
+            <dl class="review-years">
+              <div>
+                <dt>2027</dt>
+                <dd>
+                  <abbr class="venue cvpr" title="IEEE/CVF Conference on Computer Vision and Pattern Recognition">CVPR</abbr>
+                  <abbr class="venue iclr" title="International Conference on Learning Representations">ICLR</abbr>
+                  <abbr class="venue aaai" title="AAAI Conference on Artificial Intelligence">AAAI</abbr>
+                </dd>
+              </div>
+              <div>
+                <dt>2026</dt>
+                <dd>
+                  <abbr class="venue neurips" title="Conference on Neural Information Processing Systems">NeurIPS</abbr>
+                  <abbr class="venue iclr" title="International Conference on Learning Representations">ICLR</abbr>
+                </dd>
+              </div>
+            </dl>
+          </section>
         </div>
       </section>
       <footer class="contact" id="contact">
